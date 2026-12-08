@@ -37,10 +37,31 @@ body
 end part1
 
 def part2(input: Text) -> Int
+  why "Part 2: every click that lands on 0, during a rotation or at its end."
+  test part2_example
 body
-  0
+  var dial = 50
+  var zeros = 0
+  for d in rotations(input) do
+    // Multiples of 100 in the clicked range: (dial, dial + d] right, [dial + d, dial) left.
+    if d > 0 then
+      zeros += (dial + d) / 100 - dial / 100
+    else
+      zeros += (dial - 1) / 100 - (dial + d - 1) / 100
+    end if
+    dial = (dial + d) % 100
+  end for
+  zeros
 end part2
 
 test part1_example
   part1(example) == 3
 end part1_example
+
+test part2_example
+  part2(example) == 6
+end part2_example
+
+test part2_big_turn
+  part2("R1000") == 10
+end part2_big_turn
