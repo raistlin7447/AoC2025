@@ -12,34 +12,44 @@ body
   ints(input).chunks(2)
 end ranges
 
-def sum_between(lo: Int, hi: Int) -> Int
-  why "lo + (lo + 1) + ... + hi, or 0 when the span is empty."
+def invalid_ids(r: List[Int], twice_only: Bool) -> Set[Int]
+  why "The IDs in range r made of a block of p digits repeated to length l (exactly twice if twice_only)."
 body
-  if hi < lo then 0 else (lo + hi) * (hi - lo + 1) / 2 end if
-end sum_between
-
-def part1(input: Text) -> Int
-  why "Advent of Code 2025 day 2, part 1: the sum of IDs made of one half written twice."
-  test part1_example
-body
-  // A k-digit half x written twice is x * (10^k + 1); count the x whose doubles fall in each range.
-  var total = 0
-  for r in ranges(input) do
-    for k in 1..=9 do
-      let m = pow(10, k) + 1
-      let lo = max(pow(10, k - 1), (r[0] + m - 1) / m)
-      let hi = min(pow(10, k) - 1, r[1] / m)
-      total += m * sum_between(lo, hi)
+  // Such an ID is x * m with x a p-digit block and m = 1 + 10^p + 10^2p + ... (l / p terms).
+  var ids = empty_set()
+  for l in 2..=10 do
+    for p in 1..l do
+      if l % p == 0 and (not twice_only or l == 2 * p) then
+        let m = (pow(10, l) - 1) / (pow(10, p) - 1)
+        let lo = max(pow(10, p - 1), (r[0] + m - 1) / m)
+        let hi = min(pow(10, p) - 1, r[1] / m)
+        for x in lo..=hi do
+          ids.add(x * m)
+        end for
+      end if
     end for
   end for
-  total
+  ids
+end invalid_ids
+
+def part1(input: Text) -> Int
+  why "Advent of Code 2025 day 2, part 1: the sum of IDs made of one block written twice."
+  test part1_example
+body
+  ranges(input).map(invalid_ids(_, true).sum()).sum()
 end part1
 
 def part2(input: Text) -> Int
+  why "Part 2: the sum of IDs made of one block written two or more times."
+  test part2_example
 body
-  0
+  ranges(input).map(invalid_ids(_, false).sum()).sum()
 end part2
 
 test part1_example
   part1(example) == 1227775554
 end part1_example
+
+test part2_example
+  part2(example) == 4174379265
+end part2_example
