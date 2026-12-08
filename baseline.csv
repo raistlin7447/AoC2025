@@ -1,0 +1,4 @@
+"day","language","version","example1_s","answer1_s","example2_s","answer2_s","total_s","part2_from","commands","failed_commands","compile_errors","failing_tests","runtime_errors","toolchain_s","size_chars","part1_ms","part2_ms","whole_run_ms","answers","measured"
+"1","locus","Locus go 0.1.0","14","14","11","11","25","start","4","0","0","0","0","0.1","498","0.59","0.643","9.7","same","2026-12-07"
+"1","python","Python 3.14.1","11","11","10","10","21","start","4","0","0","0","0","0.4","374","0.777","0.825","81.3","same","2026-12-07"
+"1","rust","Rust 1.100.1","11","14","12","14","28","start","4","0","0","0","0","1.8","556","0.064","0.064","6.3","same","2026-12-07"
