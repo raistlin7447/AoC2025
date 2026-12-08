@@ -49,4 +49,5 @@ Follow AoC2026's CLAUDE.md "Solving a day" with these changes:
    and implement only what they pick.
 
 Commit messages name the year's day: `2025 day 3: part 1`. Commit after each part, but push only once
-per day, after step 7's commit: a push waits for the user's approval.
+per day, after step 7's commit, as its own command: a bare `git push` from this folder, never chained after
+`git commit` or with `-C`, since only that form can run without the user's approval.
