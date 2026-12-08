@@ -1,0 +1,46 @@
+namespace day01
+
+const example = """
+  L68
+  L30
+  R48
+  L5
+  R60
+  L55
+  L1
+  L99
+  R14
+  L82
+  """
+
+def rotations(input: Text) -> List[Int]
+  why "Each rotation as a signed click count: L is negative."
+body
+  lines(input).map(fn(line) => match line
+    "L" ++ n -> -to_int(n)
+    "R" ++ n -> to_int(n)
+    _ -> fail("bad rotation: " ++ line)
+  end match)
+end rotations
+
+def part1(input: Text) -> Int
+  why "Advent of Code 2025 day 1, part 1: times the dial rests at 0."
+  test part1_example
+body
+  var dial = 50
+  var zeros = 0
+  for d in rotations(input) do
+    dial = (dial + d) % 100
+    if dial == 0 then zeros += 1 end if
+  end for
+  zeros
+end part1
+
+def part2(input: Text) -> Int
+body
+  0
+end part2
+
+test part1_example
+  part1(example) == 3
+end part1_example
