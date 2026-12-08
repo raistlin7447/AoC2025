@@ -1,0 +1,45 @@
+namespace day02
+
+const example = """
+  11-22,95-115,998-1012,1188511880-1188511890,222220-222224,
+  1698522-1698528,446443-446449,38593856-38593862,565653-565659,
+  824824821-824824827,2121212118-2121212124
+  """
+
+def ranges(input: Text) -> List[List[Int]]
+  why "Each range as [first, last]."
+body
+  ints(input).chunks(2)
+end ranges
+
+def sum_between(lo: Int, hi: Int) -> Int
+  why "lo + (lo + 1) + ... + hi, or 0 when the span is empty."
+body
+  if hi < lo then 0 else (lo + hi) * (hi - lo + 1) / 2 end if
+end sum_between
+
+def part1(input: Text) -> Int
+  why "Advent of Code 2025 day 2, part 1: the sum of IDs made of one half written twice."
+  test part1_example
+body
+  // A k-digit half x written twice is x * (10^k + 1); count the x whose doubles fall in each range.
+  var total = 0
+  for r in ranges(input) do
+    for k in 1..=9 do
+      let m = pow(10, k) + 1
+      let lo = max(pow(10, k - 1), (r[0] + m - 1) / m)
+      let hi = min(pow(10, k) - 1, r[1] / m)
+      total += m * sum_between(lo, hi)
+    end for
+  end for
+  total
+end part1
+
+def part2(input: Text) -> Int
+body
+  0
+end part2
+
+test part1_example
+  part1(example) == 1227775554
+end part1_example
