@@ -46,7 +46,8 @@ Follow AoC2026's CLAUDE.md "Solving a day" with these changes:
    ..\AoC2026\locus, ..\AoC2025\locus`, so a change keeps both years' solutions passing.
 7. Timings with both binaries, `drafts.ps1`, then `baseline.ps1` once both baselines committed.
 8. Reflect as in AoC2026, with the user's Python as a fourth solution. Report ranked changes to the user
-   and implement only what they pick.
+   and implement only what they pick, each change bigger than a few tool calls in its own fresh session
+   in `..\locus` (AoC2026 step 8).
 
 Commit messages name the year's day: `2025 day 3: part 1`. Commit after each part, but push only once
 per day, after step 7's commit, as its own command: a bare `git push` from this folder, never chained after
