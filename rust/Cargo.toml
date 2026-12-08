@@ -1,0 +1,9 @@
+# Claude-written Rust baselines: one binary per day in src/bin/dayNN.rs, run through scripts\rs.ps1.
+# Standard library only, and the default release profile, as a fresh `cargo new` project has.
+[package]
+name = "aoc"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]

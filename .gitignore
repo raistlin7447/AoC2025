@@ -233,3 +233,17 @@ fabric.properties
 .idea/caches/build_file_checksums.ser
 
 */day*/*_input*.txt
+
+# Locus, baselines and tooling (copied from AoC2026; see CLAUDE.md).
+*_input.txt
+# Nor puzzle text, which the day's session saves here for the baseline sessions (BASELINE.md).
+puzzles/
+.aoc-session
+# Toolchain logs (scripts\locus.ps1, py.ps1, rs.ps1); drafts.csv, DRAFTS.md and COMPARISON.md summarize them.
+.locus-log.jsonl
+.py-log.jsonl
+.rs-log.jsonl
+rust/target/
+# The user's answers, computed by scripts\check-answer.ps1 and never shown to a solving session.
+.answers/
+.references/
