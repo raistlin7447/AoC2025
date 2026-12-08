@@ -27,13 +27,7 @@ def part1(input: Text) -> Int
   why "Advent of Code 2025 day 1, part 1: times the dial rests at 0."
   test part1_example
 body
-  var dial = 50
-  var zeros = 0
-  for d in rotations(input) do
-    dial = (dial + d) % 100
-    if dial == 0 then zeros += 1 end if
-  end for
-  zeros
+  rotations(input).scan(50, fn(dial, d) => (dial + d) % 100).count(_ == 0)
 end part1
 
 def part2(input: Text) -> Int
