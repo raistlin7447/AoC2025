@@ -48,4 +48,5 @@ Follow AoC2026's CLAUDE.md "Solving a day" with these changes:
 8. Reflect as in AoC2026, with the user's Python as a fourth solution. Report ranked changes to the user
    and implement only what they pick.
 
-Commit messages name the year's day: `2025 day 3: part 1`. Push after each day's commits.
+Commit messages name the year's day: `2025 day 3: part 1`. Commit after each part, but push only once
+per day, after step 7's commit: a push waits for the user's approval.
